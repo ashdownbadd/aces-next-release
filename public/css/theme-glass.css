@@ -1,0 +1,162 @@
+/* ACES glassmorphic theme — global, layout-preserving overrides */
+:root {
+  --glass-bg-page: #f0f4f9;
+  --glass-bg-surface: rgba(255, 255, 255, 0.65);
+  --glass-bg-control: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.07);
+  --glass-blur: blur(16px) saturate(180%);
+  --color-cta: #0a1128;
+  --color-cta-hover: #172242;
+}
+
+/* Ambient blue / indigo / sky mesh behind transparent application wrappers. */
+html {
+  min-height: 100%;
+  background-color: var(--glass-bg-page);
+}
+body {
+  min-height: 100vh;
+  background-color: var(--glass-bg-page) !important;
+  background-image:
+    radial-gradient(ellipse at 15% 15%, rgba(66, 133, 244, 0.25) 0, transparent 50%),
+    radial-gradient(ellipse at 85% 20%, rgba(26, 35, 126, 0.20) 0, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(147, 197, 253, 0.30) 0, transparent 50%) !important;
+  background-attachment: fixed;
+  color: var(--color-text, #0f172a);
+}
+
+/* Let the ambient background show through page-level layout containers. */
+.app,
+.app__content,
+.app-main,
+.app-content,
+main.app__content {
+  background: transparent !important;
+}
+
+/* Shared frosted-glass shells, including common table and modal containers. */
+.c-card__shell,
+.mbox,
+.c-table-card,
+.c-card__shell.c-table-card,
+.c-card.c-table-card,
+.card,
+.stat-card,
+.wizard__body,
+.modal-content,
+.c-modal__content {
+  background: var(--glass-bg-surface) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+  border-radius: 18px;
+}
+
+/* Table wrappers stay clipped so rows and rounded shell edges remain tidy. */
+.c-table-card,
+.c-card__shell.c-table-card,
+.c-card.c-table-card,
+.c-table-scroll,
+.table-responsive {
+  border-radius: 18px;
+}
+.c-table,
+.table {
+  background: transparent !important;
+}
+.c-table thead th,
+.table thead th {
+  background: rgba(232, 240, 254, 0.72);
+}
+.c-table tbody tr:hover,
+.table tbody tr:hover {
+  background: rgba(66, 133, 244, 0.07);
+}
+
+/* Strong navy primary actions contrast against translucent surfaces. */
+.btn--primary,
+.c-button--primary,
+.btn-primary,
+button[type="submit"],
+input[type="submit"],
+button.btn-primary,
+a.btn--primary {
+  color: #fff !important;
+  background: var(--color-cta) !important;
+  border-color: var(--color-cta) !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(10, 17, 40, 0.14);
+}
+.btn--primary:hover,
+.c-button--primary:hover,
+.btn-primary:hover,
+button[type="submit"]:hover,
+input[type="submit"]:hover,
+button.btn-primary:hover,
+a.btn--primary:hover {
+  color: #fff !important;
+  background: var(--color-cta-hover) !important;
+  border-color: var(--color-cta-hover) !important;
+}
+
+/* Secondary/action controls: light translucent pills with quiet edges. */
+.btn:not(.btn--primary):not(.btn-primary):not(.c-button--primary),
+.c-button:not(.c-button--primary),
+.table-action,
+.pagination a,
+.pagination button,
+.action-pill {
+  background-color: var(--glass-bg-control);
+  border-color: rgba(148, 163, 184, 0.32);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+}
+
+/* Wizard tabs retain their existing state/layout rules, with glass surfaces. */
+.wizard__steps,
+.wizard__navigation {
+  background: transparent;
+}
+.wizard__step:not(.wizard__step--active):not(.wizard__step--locked):not(.is-disabled) {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+.wizard__step:not([disabled]):not(.wizard__step--locked):not(.is-disabled):hover {
+  border-color: #4285f4 !important;
+  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.12);
+}
+.wizard__step--active {
+  border-color: #4285f4 !important;
+}
+
+/* Inputs remain readable and gain a clear blue focus ring. */
+input,
+select,
+textarea,
+.form-control {
+  background-color: rgba(255, 255, 255, 0.82);
+  border-color: rgba(148, 163, 184, 0.42);
+}
+input:focus,
+select:focus,
+textarea:focus,
+.form-control:focus {
+  border-color: #4285f4;
+  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.15);
+}
+
+/* Respect reduced transparency preferences where backdrop filters are unavailable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .c-card__shell,
+  .mbox,
+  .c-table-card,
+  .card,
+  .stat-card,
+  .wizard__body,
+  .modal-content,
+  .c-modal__content {
+    background: rgba(255, 255, 255, 0.94) !important;
+  }
+}

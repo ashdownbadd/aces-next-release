@@ -1,0 +1,448 @@
+/* ==========================================================================
+   Ledger / Accounting
+   ========================================================================== */
+
+.ledger-page,
+.ledger-detail {
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}.ledger-page__summary-grid {
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}.ledger-stat {
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5);
+}.ledger-stat__label {
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}.ledger-stat__value {
+
+  color: var(--color-text);
+  font-size: var(--font-size-2xl);
+}.ledger-stat__hint {
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}.ledger-page__filters {
+
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(180px, 220px) auto;
+  align-items: end;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}.ledger-page__filter-field {
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}.ledger-page__filter-field label {
+
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}.ledger-page__filter-actions {
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}.ledger-page__table-wrap,
+.ledger-detail__lines {
+
+  overflow: hidden;
+}.ledger-page__table-scroll,
+.ledger-detail__table-scroll {
+
+  width: 100%;
+  overflow-x: auto;
+  max-height: 65vh;
+  overflow-y: auto;
+}.ledger-page__table,
+.ledger-detail__table {
+
+  width: 100%;
+  min-width: 980px;
+}.ledger-page__particulars {
+
+  min-width: 260px;
+  max-width: 460px;
+  overflow-wrap: anywhere;
+}.ledger-status {
+
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}.ledger-status--pending {
+
+  color: var(--badge-amber-text);
+  background: var(--badge-amber-bg);
+  border-color: var(--badge-amber-border);
+}.ledger-status--approved {
+
+  color: var(--badge-blue-text);
+  background: var(--badge-blue-bg);
+  border-color: var(--badge-blue-border);
+}.ledger-status--rejected {
+
+  color: var(--badge-red-text);
+  background: var(--badge-red-bg);
+  border-color: var(--badge-red-border);
+}.ledger-status--posted {
+
+  color: var(--badge-green-text);
+  background: var(--badge-green-bg);
+  border-color: var(--badge-green-border);
+}.ledger-status--default {
+
+  color: var(--color-text-muted);
+  background: var(--badge-neutral-bg);
+  border-color: var(--color-border);
+}.ledger-page__empty {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+}.ledger-page__empty h2,
+.ledger-page__empty p {
+
+  margin: 0;
+}.ledger-page__empty p {
+
+  color: var(--color-text-muted);
+}.ledger-page__pagination {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}.ledger-detail__breadcrumb {
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}.ledger-detail__header {
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+}.ledger-detail__header h1,
+.ledger-detail__header p {
+
+  margin: 0;
+}.ledger-detail__header p {
+
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}.ledger-detail__meta-grid {
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}.ledger-detail__meta {
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}.ledger-detail__meta span {
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}.ledger-detail__rejection {
+
+  padding: var(--space-5);
+}.ledger-detail__rejection span {
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}.ledger-detail__rejection p {
+
+  margin: var(--space-2) 0 0;
+}.ledger-detail__section-header {
+
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}.ledger-detail__section-header h2,
+.ledger-detail__section-header p {
+
+  margin: 0;
+}.ledger-detail__section-header p {
+
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}.ledger-detail__table th,
+.ledger-detail__table td {
+
+  padding: var(--space-4);
+}.ledger-detail__account-name {
+
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}.ledger-detail__amount {
+
+  text-align: right !important;
+  white-space: nowrap;
+}.ledger-detail__table tfoot th {
+
+  background: #fafafa;
+  border-top: 1px solid var(--color-border);
+}.ledger-detail__actions {
+
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}.ledger-detail__reject-form {
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: min(100%, 560px);
+}.ledger-detail__reject-form .input {
+
+  flex: 1 1 280px;
+}.ledger-detail__locked {
+
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  background: #fafafa;
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 900px) {.ledger-page__filters,
+  .ledger-detail__meta-grid {
+
+    grid-template-columns: 1fr;
+  }.ledger-detail__header {
+
+    flex-direction: column;
+  }.ledger-detail__reject-form {
+
+    align-items: stretch;
+    flex-direction: column;
+  }
+}.trial-balance__status {
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+}.trial-balance__status--balanced {
+
+  border-color: var(--badge-green-border);
+  background: var(--badge-green-bg);
+}.trial-balance__status--balanced strong {
+
+  color: var(--badge-green-text);
+}.trial-balance__status--balanced span {
+
+  color: var(--badge-green-text);
+  font-size: var(--font-size-sm);
+}.trial-balance__status--unbalanced {
+
+  border-color: var(--badge-red-border);
+  background: var(--badge-red-bg);
+}.trial-balance__status--unbalanced strong {
+
+  color: var(--badge-red-text);
+}.trial-balance__status--unbalanced span {
+
+  color: var(--badge-red-text);
+  font-size: var(--font-size-sm);
+}.trial-balance__table {
+
+  min-width: 760px;
+}.trial-balance__table tfoot th {
+
+  background: #fafafa;
+  border-top: 1px solid var(--color-border);
+}.balance-sheet {
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}.balance-sheet__table {
+
+  min-width: 620px;
+}.balance-sheet__equation {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}.balance-sheet__equation > div {
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}.balance-sheet__equation strong {
+
+  font-size: var(--font-size-lg);
+}
+
+@media (max-width: 900px) {.balance-sheet__equation {
+
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}.ledger-page__header-actions {
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+
+@media (max-width: 768px) {
+  .ledger-page__filter-actions,
+  .ledger-page__header-actions,
+  .ledger-detail__actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .ledger-page__filter-actions .btn,
+  .ledger-page__header-actions .btn {
+    flex: 1 1 140px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ledger-page__summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ledger-page__filters {
+    padding: var(--space-4);
+  }
+
+  .ledger-detail__actions .btn {
+    width: 100%;
+  }
+
+  .ledger-detail__reject-form {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Keep ledger filters, table results, and pagination inside one card shell. */
+.ledger-page__workspace {
+  padding: 0;
+}
+
+.ledger-page__workspace > .ledger-page__filters {
+  padding: 18px;
+  margin: 0;
+}
+
+.ledger-page__workspace > .ledger-page__results {
+  min-width: 0;
+}
+
+.ledger-page__workspace > .members__footer {
+  border-top: 1px solid var(--color-border);
+  padding: 14px 18px;
+}
+
+/* Keep voucher identifiers and row actions easy to scan. */
+.ledger-page__table th:nth-child(1),
+.ledger-page__table td:nth-child(1),
+.ledger-page__table th:nth-child(2),
+.ledger-page__table td:nth-child(2),
+.ledger-page__table th:last-child,
+.ledger-page__table td:last-child {
+  white-space: nowrap;
+}
+
+
+
+
+
+/* Ledger list: scroll within the table and keep its column headers visible. */
+.ledger-page__table-scroll {
+  position: relative;
+  max-height: 65vh;
+  overflow-x: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ledger-page__table.c-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--color-surface);
+}
+
+/* The shared table foundation resets first-column cells to static; restore
+   sticky positioning for Reference so it sticks vertically and horizontally. */
+.ledger-page__table.c-table thead th:first-child {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  background: var(--color-surface);
+}
+
+
+/* Show the human-readable actor name first; retain the account name as a
+   secondary audit identifier. */
+.ledger-actor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ledger-actor__name {
+  color: var(--color-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ledger-actor__username {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ledger-detail__meta .ledger-actor__name {
+  font-size: var(--font-size-md);
+}

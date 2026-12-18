@@ -1,0 +1,1712 @@
+/* ==========================================================================
+   Loan Create Page
+   ========================================================================== */
+
+.loan-create {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.loan-create__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-create__breadcrumb a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.loan-create__breadcrumb a:hover {
+  color: var(--color-primary);
+}
+
+.loan-create__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.loan-create__title {
+  margin: 0 0 var(--space-2);
+}
+
+.loan-create__description {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.loan-create__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.loan-create > form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.loan-create__conditional[hidden] {
+  display: none;
+}
+
+.loan-create__input-suffix {
+  position: relative;
+}
+
+.loan-create__input-suffix .input {
+  padding-right: 5rem;
+}
+
+.loan-create__suffix {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+
+  color: var(--color-text-muted);
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+}
+
+.loan-create__deductions {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.loan-create__deduction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+
+  padding: var(--space-4) 0;
+
+  border-bottom: 1px solid var(--color-border);
+
+  color: var(--color-text);
+}
+
+.loan-create__deduction strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.loan-create__deduction--total {
+  border-bottom: 0;
+  padding-bottom: 0;
+
+  font-size: var(--font-size-lg);
+}
+
+.loan-create__deduction--total strong {
+  color: var(--color-primary);
+}
+
+.loan-create__calculation-note {
+  margin: 0;
+}
+
+.loan-create__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.loan-create__validation {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .loan-create__header {
+    flex-direction: column;
+  }
+
+  .loan-create__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .loan-create__actions .btn {
+    width: 100%;
+  }
+}
+
+
+/* ==========================================================================
+   Loan Review Page
+   ========================================================================== */
+
+.loan-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.loan-review__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-review__breadcrumb a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.loan-review__breadcrumb a:hover {
+  color: var(--color-primary);
+}
+
+.loan-review__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.loan-review__title {
+  margin: 0 0 var(--space-2);
+}
+
+.loan-review__description {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.loan-review__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.loan-review__section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.loan-review__section-title {
+  margin: 0 0 var(--space-1);
+}
+
+.loan-review__section-description {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-review__summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+
+  margin: 0;
+}
+
+.loan-review__summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.loan-review__summary-item:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.loan-review__summary-item dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-review__summary-item dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.loan-review__value--money {
+  font-variant-numeric: tabular-nums;
+}
+
+.loan-review__totals {
+  display: flex;
+  flex-direction: column;
+}
+
+.loan-review__total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+
+  font-variant-numeric: tabular-nums;
+}
+
+.loan-review__total-row--grand {
+  border-bottom: 0;
+  padding-bottom: 0;
+
+  font-size: var(--font-size-lg);
+}
+
+.loan-review__total-row--grand strong {
+  color: var(--color-primary);
+}
+
+.loan-review__documents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.loan-review__document {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+
+  padding: var(--space-4);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface-muted);
+}
+
+.loan-review__document strong {
+  font-size: var(--font-size-sm);
+}
+
+.loan-review__notes {
+  margin: 0;
+
+  color: var(--color-text);
+  line-height: 1.7;
+  white-space: normal;
+}
+
+.loan-review__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.loan-review__message {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .loan-review__header {
+    flex-direction: column;
+  }
+
+  .loan-review__summary {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-review__summary-item:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .loan-review__summary-item:last-child {
+    border-bottom: 0;
+  }
+
+  .loan-review__documents {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-review__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .loan-review__actions .btn {
+    width: 100%;
+  }
+}
+
+
+.loan-review__schedule-wrap {
+  overflow-x: auto;
+  margin-inline: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+}
+
+.loan-review__schedule {
+  min-width: 760px;
+}
+
+.loan-review__schedule th,
+.loan-review__schedule td {
+  white-space: nowrap;
+}
+
+.loan-review__empty-schedule {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   Loan Applications / Approval
+   ========================================================================== */
+
+.loan-list,
+.loan-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.loan-list__header,
+.loan-detail__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.loan-list__title,
+.loan-detail__title {
+  margin: 0 0 var(--space-2);
+}
+
+.loan-detail__status-group {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding-top: var(--space-2);
+}
+
+.loan-list__description,
+.loan-detail__description {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.loan-list__filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.loan-list__filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px auto;
+  align-items: end;
+  gap: var(--space-4);
+}
+
+.loan-list__summary {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-list__table-card {
+  overflow: hidden;
+}
+
+.loan-list__table-wrap,
+.loan-detail__table-wrap {
+  max-height: 65vh;
+  overflow-y: auto;
+
+  overflow-x: auto;
+}
+
+.loan-list__table,
+.loan-detail__table {
+  min-width: 900px;
+}
+
+.loan-list__member {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.loan-list__member span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-list__action-column {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.loan-list__empty,
+.loan-detail__empty {
+  padding: var(--space-8);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.loan-list__empty h2 {
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+}
+
+.loan-list__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.loan-detail__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-detail__breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.loan-detail__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.loan-detail__section-header h2 {
+  margin: 0;
+}
+
+.loan-detail__section-header p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+}
+
+.loan-detail__summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.loan-detail__summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.loan-detail__summary dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-detail__summary dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.loan-detail__rejection {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.loan-detail__decision {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.loan-detail__reject-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 900px) {
+  .loan-list__filter-form {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 768px) {
+  .loan-list__header,
+  .loan-detail__header {
+    flex-direction: column;
+  }
+
+  .loan-detail__summary {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+.loan-payment__summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.loan-payment__summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.loan-payment__summary span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-payment__summary strong {
+  font-size: var(--font-size-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.loan-payment__summary--total {
+  grid-column: 1 / -1;
+}
+
+.loan-payment__summary--total strong {
+  color: var(--color-primary);
+}
+
+.loan-payment__form {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(240px, 1fr) auto;
+  align-items: end;
+  gap: var(--space-4);
+}
+
+@media (max-width: 900px) {
+  .loan-payment__summary {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-payment__summary--total {
+    grid-column: auto;
+  }
+
+  .loan-payment__form {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.loan-payment__ledger-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 220px;
+}
+
+.loan-payment__reverse-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (max-width: 768px) {
+  .loan-payment__reverse-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+
+.loan-detail__release-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 520px;
+}
+
+.loan-detail__release-warning {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-detail__release-warning strong {
+  color: var(--color-text);
+}
+
+
+/* ==========================================================================
+   Loan lifecycle / state-driven workflow
+   ========================================================================== */
+
+.loan-detail__workflow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+
+  padding: var(--space-6);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+}
+
+.loan-detail__workflow-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: var(--space-6);
+}
+
+.loan-detail__workflow-eyebrow {
+  display: block;
+  margin-bottom: var(--space-1);
+
+  color: var(--color-primary);
+
+  font-family: var(--font-family);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.loan-detail__workflow-title {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.loan-detail__workflow-description {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-detail__workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.loan-detail__workflow-step {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 0;
+  padding: 0 var(--space-2);
+
+  text-align: center;
+}
+
+.loan-detail__workflow-step:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  top: 12px;
+  left: calc(50% + 14px);
+  right: calc(-50% + 14px);
+
+  height: 1px;
+
+  background: var(--color-border);
+}
+
+.loan-detail__workflow-dot {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  width: 24px;
+  height: 24px;
+
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+
+  background: var(--color-surface);
+  color: var(--color-text-soft);
+}
+
+.loan-detail__workflow-dot > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.loan-detail__workflow-dot svg {
+  width: 13px;
+  height: 13px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.loan-detail__workflow-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  margin-top: var(--space-2);
+}
+
+.loan-detail__workflow-copy strong {
+  font-size: 0.72rem;
+}
+
+.loan-detail__workflow-copy small {
+  color: var(--color-text-soft);
+  font-size: 0.62rem;
+  line-height: 1.45;
+}
+
+.loan-detail__workflow-step.is-complete .loan-detail__workflow-dot {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.loan-detail__workflow-step.is-complete .loan-detail__workflow-copy strong {
+  color: var(--color-text-muted);
+}
+
+.loan-detail__workflow-step.is-current .loan-detail__workflow-dot {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.loan-detail__workflow-step.is-current .loan-detail__workflow-copy strong {
+  color: var(--color-text);
+}
+
+.loan-detail__workflow-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-5);
+
+  padding-top: var(--space-5);
+
+  border-top: 1px solid var(--color-border);
+}
+
+.loan-detail__workflow-action > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.loan-detail__workflow-action strong {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.loan-detail__workflow-action span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-detail__workflow-complete {
+  padding: 6px 10px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  color: var(--color-primary) !important;
+  font-weight: 650;
+}
+
+.loan-detail__workflow-rejected {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+
+  padding: var(--space-4);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface-muted);
+}
+
+.loan-detail__workflow-marker {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+
+  margin-top: 0.35rem;
+
+  border-radius: 50%;
+  background: var(--color-danger);
+}
+
+.loan-detail__workflow-rejected strong {
+  color: var(--color-text);
+}
+
+.loan-detail__workflow-rejected p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+#payment-summary,
+#loan-release,
+#loan-decision {
+  scroll-margin-top: var(--space-6);
+}
+
+@media (max-width: 900px) {
+  .loan-detail__workflow-steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .loan-detail__workflow-step {
+    flex-direction: row;
+    align-items: flex-start;
+
+    padding: 0;
+
+    text-align: left;
+  }
+
+  .loan-detail__workflow-step:not(:last-child)::after {
+    top: 24px;
+    bottom: -12px;
+    left: 12px;
+    right: auto;
+
+    width: 1px;
+    height: auto;
+  }
+
+  .loan-detail__workflow-copy {
+    margin-top: 0;
+    margin-left: var(--space-3);
+  }
+}
+
+@media (max-width: 768px) {
+  .loan-detail__workflow-head,
+  .loan-detail__workflow-action {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .loan-detail__workflow-action .btn {
+    width: 100%;
+  }
+}
+
+
+.loan-detail__workflow-action--attention {
+  border-color: var(--color-primary);
+}
+
+
+/* ==========================================================================
+   State-driven action areas
+   ========================================================================== */
+
+.loan-detail__action-section {
+  scroll-margin-top: var(--space-6);
+}
+
+.loan-detail__action-status {
+  padding: 6px 10px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  color: var(--color-primary);
+
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.loan-detail__action-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space-5);
+}
+
+.loan-detail__release-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: none;
+}
+
+.loan-detail__release-warning {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+
+  min-height: 100%;
+  padding: var(--space-4);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface-muted);
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-detail__release-warning strong {
+  color: var(--color-text);
+}
+
+.loan-detail__action-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-5);
+
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.loan-detail__action-footer > span {
+  color: var(--color-text-soft);
+  font-size: var(--font-size-sm);
+}
+
+.loan-detail__decision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.loan-detail__decision-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-height: 170px;
+  padding: var(--space-5);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface-muted);
+}
+
+.loan-detail__decision-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.loan-detail__decision-card strong {
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+}
+
+.loan-detail__decision-card p {
+  margin: var(--space-1) 0 0;
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
+}
+
+.loan-detail__decision-card--approve {
+  background: var(--color-surface);
+}
+
+.loan-detail__decision-card--reject summary {
+  cursor: pointer;
+
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  font-weight: 650;
+}
+
+.loan-detail__decision-card--reject summary::marker {
+  color: var(--color-text-soft);
+}
+
+.loan-detail__decision-card--reject[open] {
+  gap: var(--space-4);
+}
+
+.loan-detail__decision-card--reject .loan-detail__reject-form {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 900px) {
+  .loan-detail__action-grid,
+  .loan-detail__decision-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .loan-detail__action-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .loan-detail__action-footer > span {
+    order: 2;
+  }
+
+  .loan-detail__action-footer .btn {
+    width: 100%;
+  }
+
+  .loan-detail__action-status {
+    align-self: flex-start;
+  }
+}
+
+
+/* ==========================================================================
+   Loan member context
+   ========================================================================== */
+
+.loan-detail__header-main {
+  min-width: 0;
+}
+
+.loan-detail__eyebrow {
+  display: block;
+  margin-bottom: var(--space-1);
+
+  color: var(--color-primary);
+
+  font-family: var(--font-family);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+
+.loan-detail__member-context {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+
+  gap: 6px 10px;
+
+  margin-top: var(--space-3);
+}
+
+.loan-detail__member-context-label {
+  color: var(--color-text-soft);
+
+  font-family: var(--font-family);
+  font-size: 0.60rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.loan-detail__member-context strong {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.loan-detail__member-context-id {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loan-detail__context-summary {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .loan-detail__member-context {
+    gap: 4px 8px;
+  }
+}
+
+
+/* ==========================================================================
+   Member / loan context navigation
+   ========================================================================== */
+
+.loan-detail__breadcrumb-member {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.loan-detail__breadcrumb-member:hover {
+  color: var(--color-primary);
+}
+
+.loan-detail__member-link {
+  margin-left: 4px;
+
+  color: var(--color-primary);
+
+  font-size: 0.68rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.loan-detail__member-link:hover {
+  text-decoration: underline;
+}
+
+.loan-list__summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.loan-list__summary strong {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.loan-list__summary-hint {
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+}
+
+.loan-list__status-detail {
+  margin-top: 3px;
+  color: var(--color-text-soft);
+  font-size: 0.62rem;
+  line-height: 1.35;
+}
+
+.loan-list__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 56px;
+}
+
+.loan-list__result-range {
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+}
+
+.loan-list__pagination {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.loan-list__pagination-pages {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.loan-list__pagination-button,
+.loan-list__page-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  background: transparent;
+  color: var(--color-text-muted);
+
+  font-size: 0.66rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.loan-list__pagination-button {
+  min-width: 70px;
+  border-color: var(--color-border);
+}
+
+.loan-list__pagination-button:hover,
+.loan-list__page-number:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.loan-list__pagination-button.is-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.loan-list__page-number.is-current {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.loan-list__pagination-ellipsis {
+  width: 18px;
+  height: 30px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--color-text-soft);
+}
+
+@media (max-width: 768px) {
+  .loan-list__footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .loan-list__pagination {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+/* Loan form labels already render their required marker explicitly. */
+.loan-create .form-label::after {
+  content: none !important;
+}
+
+
+/* ==========================================================================
+   Loan Create — application flow
+   ========================================================================== */
+
+.loan-create__flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0 18px;
+
+  margin: 0;
+  padding: 16px 18px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+}
+
+.loan-create__flow-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.loan-create__flow-marker {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+
+  background: var(--color-surface);
+  color: var(--color-text-soft);
+}
+
+.loan-create__flow-marker svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  max-width: none;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.loan-create__flow-step.is-current .loan-create__flow-marker {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.loan-create__flow-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  min-width: 0;
+}
+
+.loan-create__flow-label strong {
+  color: var(--color-text);
+  font-size: 0.76rem;
+  line-height: 1.2;
+}
+
+.loan-create__flow-label small {
+  color: var(--color-text-muted);
+  font-size: 0.64rem;
+  line-height: 1.4;
+}
+
+.loan-create__flow-step:not(.is-current) .loan-create__flow-label strong {
+  color: var(--color-text-soft);
+}
+
+.loan-create__flow-connector {
+  align-self: center;
+
+  width: 100%;
+  min-width: 42px;
+  height: 1px;
+
+  background: var(--color-border);
+}
+
+.loan-create__flow-step.is-current + .loan-create__flow-connector {
+  background: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+  .loan-create__flow {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .loan-create__flow-step {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 8px 0;
+  }
+
+  .loan-create__flow-connector {
+    width: 1px;
+    min-width: 0;
+    height: 22px;
+
+    margin-left: 18px;
+  }
+}
+
+/* Title-free list header: retain only the page action. */
+.loan-list__header--actions {
+  justify-content: flex-end;
+  min-height: 0;
+}
+
+
+.loan-member-picker {
+  position: relative;
+}
+
+.loan-member-picker__results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+
+  max-height: 280px;
+  overflow-y: auto;
+
+  padding: var(--space-1);
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+
+.loan-member-picker__option {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  gap: var(--space-3);
+
+  padding: var(--space-3);
+
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.loan-member-picker__option:hover,
+.loan-member-picker__option:focus-visible,
+.loan-member-picker__option[aria-selected="true"] {
+  background: var(--color-surface-muted);
+  outline: none;
+}
+
+.loan-member-picker__option-number {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.loan-member-picker__option-name {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.loan-member-picker__empty {
+  padding: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 640px) {
+  .loan-list__header--actions,
+  .loan-list__filters,
+  .loan-detail__actions,
+  .loan-review__actions {
+    width: 100%;
+  }
+
+  .loan-list__header--actions .btn,
+  .loan-review__actions > .btn,
+  .loan-review__actions form,
+  .loan-review__actions form .btn {
+    width: 100%;
+  }
+
+  .loan-member-picker__results {
+    max-height: 260px;
+  }
+}
+
+/* Data-table UX */
+.loan-list__table th,
+.loan-list__table td {
+  height: 48px;
+}
+
+.loan-list__table th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--color-surface);
+}
+
+.loan-list__table th:first-child,
+.loan-list__table td:first-child {
+  position: sticky;
+  left: 0;
+}
+
+.loan-list__table th:first-child { z-index: 6; }
+.loan-list__table td:first-child {
+  z-index: 2;
+  background: var(--color-surface);
+}
+
+.loan-list__table th:nth-child(4),
+.loan-list__table td:nth-child(4) {
+  text-align: right;
+}
+
+.loan-list__table td:nth-child(4) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.loan-list__table td:nth-child(5) {
+  white-space: nowrap;
+}
+
+.loan-list__table .badge {
+  white-space: nowrap;
+}
+
+.loan-list__table tbody tr:hover,
+.loan-list__table tbody tr:focus-within {
+  background: rgba(245, 155, 10, 0.035);
+}
+
+.loan-list__table tbody tr:hover td:first-child,
+.loan-list__table tbody tr:focus-within td:first-child {
+  background: rgba(245, 155, 10, 0.035);
+}
+
+
+/* ==========================================================================
+   Loan portfolio overview and frictionless filtering
+   ========================================================================== */
+
+.loan-list__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.loan-list__metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-5);
+  color: var(--color-text);
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.loan-list__metric:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.loan-list__metric:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.loan-list__metric.is-selected {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.loan-list__metric-label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.loan-list__metric-value {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.loan-list__metric-link {
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.loan-list__filter-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.loan-list__clear-filter {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.loan-list__clear-filter:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .loan-list__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .loan-list__metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+  }
+
+  .loan-list__metric {
+    padding: var(--space-3);
+  }
+
+  .loan-list__filter-actions {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+}
+
+/* Unified table workspace: filters, results, and pagination share one card. */
+.loan-list__workspace {
+  padding: 0;
+}
+
+.loan-list__workspace > .loan-list__filters {
+  padding: 18px 18px 12px;
+}
+
+.loan-list__workspace > .loan-list__results {
+  min-width: 0;
+}
+
+.loan-list__workspace > .members__footer {
+  border-top: 1px solid var(--color-border);
+  padding: 14px 18px;
+}

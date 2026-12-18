@@ -1,0 +1,479 @@
+@import url("./base/reset.css");
+@import url("./base/variables.css");
+@import url("./base/typography.css");
+@import url("./base/utilities.css");
+
+@import url("./layout/app.css");
+@import url("./layout/header.css");
+@import url("./layout/sidebar.css");
+@import url("./layout/content.css");
+@import url("./layout/footer.css");
+
+@import url("./components/wizard.css");
+@import url("./components/button.css");
+@import url("./components/card.css");
+@import url("./components/card-component.css");
+@import url("./components/stat-card.css");
+@import url("./components/form.css");
+@import url("./components/input.css");
+@import url("./components/live-search.css");
+@import url("./components/table.css");
+@import url("./components/alert.css");
+@import url("./components/badge.css");
+@import url("./components/modal.css");
+@import url("./components/critical-action.css");
+@import url("./components/page-header.css");
+@import url("./components/summary.css");
+
+@import url("./pages/auth.css");
+@import url("./pages/settings.css");
+@import url("./pages/dashboard.css");
+@import url("./pages/members.css");
+@import url("./pages/member-profile.css");
+@import url("./pages/beneficiaries.css");
+@import url("./pages/activity-logs.css");
+@import url("./pages/loans.css");
+@import url("./pages/ledger.css");
+@import url("./components/list-page-ux.css");
+
+/* ACES stable interaction */
+.btn:hover,
+.btn:active,
+.card:hover,
+.stat-card:hover {
+
+  transform: none !important;
+}/* ==========================================================================
+   ACES global icon + typography standards
+   ========================================================================== */
+
+/* Typography hierarchy */
+body {
+
+  font-size: var(--font-size-md);
+}h1 {
+
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+}h2 {
+
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}h3 {
+
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}h4 {
+
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}small,
+.text-caption {
+
+  font-size: var(--font-size-xs);
+}/* Form and compact application UI */
+label,
+.form-label {
+
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}button,
+.btn,
+input,
+select,
+textarea {
+
+  font-size: var(--font-size-sm);
+}/* Navigation, tables, and compact controls */
+.nav-link,
+.table th,
+.table td,
+.pagination,
+.badge {
+
+  font-size: var(--font-size-sm);
+}
+
+/* Standard icon sizing by semantic role. Explicitly sized SVG/icon
+   descendants inherit the component's chosen size rather than arbitrary
+   dimensions scattered through pages. */
+.icon--sm { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.icon--md { width: var(--icon-size-md); height: var(--icon-size-md); }
+.icon--lg { width: var(--icon-size-lg); height: var(--icon-size-lg); }
+.icon--xl { width: var(--icon-size-xl); height: var(--icon-size-xl); }
+
+.icon--sm,
+.icon--md,
+.icon--lg,
+.icon--xl {
+  flex: 0 0 auto;
+  display: inline-block;
+}/* Icon + label spacing */
+.btn,
+.nav-link,
+.table-action,
+.icon-text {
+
+  gap: var(--icon-gap-md);
+}.btn .icon--sm,
+.btn .icon--md,
+.nav-link .icon--sm,
+.nav-link .icon--md {
+
+  vertical-align: middle;
+}/* Primary visual hierarchy */
+.text-primary,
+.is-active,
+.active {
+
+  opacity: 1;
+}.text-secondary,
+.is-secondary {
+
+  opacity: 0.7;
+}.text-tertiary,
+.is-tertiary {
+
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   ACES Global Typography Contract
+   ========================================================================== */
+
+body {
+  font-size: var(--font-size-md);
+}
+
+h1,
+.page-title {
+  font-size: var(--font-size-3xl) !important;
+  line-height: 1.2;
+}
+
+h2,
+.section__title,
+.page-header__title {
+  font-size: var(--font-size-2xl) !important;
+  line-height: 1.25;
+}
+
+h3 {
+  font-size: var(--font-size-xl) !important;
+  line-height: 1.3;
+}
+
+h4 {
+  font-size: var(--font-size-lg) !important;
+  line-height: 1.35;
+}
+
+h5,
+h6 {
+  font-size: var(--font-size-md) !important;
+  line-height: 1.4;
+}
+
+p,
+li,
+dd,
+dt {
+  font-size: var(--font-size-md);
+}
+
+label,
+button,
+.btn,
+input,
+select,
+textarea,
+.nav-link,
+.table th,
+.table td,
+.badge,
+.pagination {
+  font-size: var(--font-size-sm);
+}
+
+small,
+.form-help,
+.form-hint,
+.text-caption {
+  font-size: var(--font-size-xs);
+}
+
+/* Dashboard section hierarchy: both operational sections use the same
+ * second-level heading scale. */
+.dashboard-actions__title,
+.dashboard-health .section__title {
+  font-size: var(--font-size-2xl) !important;
+}
+
+/* ==========================================================================
+   Phase 3C — shared empty/error-state contract
+   ========================================================================== */
+
+.state-empty,
+.members__empty,
+.activity-logs__empty,
+.ledger-page__empty,
+.loan-list__empty {
+  color: var(--color-text);
+  text-align: center;
+}
+
+.state-empty p,
+.members__empty p,
+.activity-logs__empty p,
+.ledger-page__empty p,
+.loan-list__empty p {
+  color: var(--color-text-muted);
+}
+
+.state-empty :is(h2, h3),
+.members__empty :is(h2, h3),
+.activity-logs__empty :is(h2, h3),
+.ledger-page__empty :is(h2, h3),
+.loan-list__empty :is(h2, h3) {
+  margin: 0;
+}
+
+/* Keyboard focus baseline: links and non-form interactive controls receive a
+ * single visible ring; inputs/buttons own their focused appearance. */
+a:focus-visible,
+[role="button"]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Phase 3E — mobile edge-case contract
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .app__content {
+    width: 100%;
+    min-width: 0;
+    padding-inline: var(--space-4);
+  }
+
+  .section,
+  .card,
+  .c-card,
+  .form-card {
+    max-width: 100%;
+  }
+
+  .page-header,
+  .section__header,
+  .form-actions {
+    min-width: 0;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+  }
+
+  .form-actions > .btn,
+  .page-header__actions > .btn {
+    min-width: 0;
+  }
+
+  .table-responsive,
+  [data-table-scroll],
+  .loan-list__table-wrap,
+  .ledger-page__table-scroll,
+  .ledger-detail__table-scroll,
+  .activity-logs__table-wrap,
+  .loan-review__schedule-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 640px) {
+  .app__content {
+    padding-inline: var(--space-3);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    max-width: 100%;
+  }
+
+  .pagination,
+  .members__footer,
+  .loan-list__footer,
+  .ledger-page__pagination,
+  .activity-logs__pagination {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ==========================================================================
+   Lightweight CSS motion system — pure CSS, no animation library
+   ========================================================================== */
+@keyframes up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.u0 { animation: up 0.36s ease both; }
+.u1 { animation: up 0.36s 0.07s ease both; }
+.u2 { animation: up 0.36s 0.14s ease both; }
+.u3 { animation: up 0.36s 0.21s ease both; }
+.u4 { animation: up 0.36s 0.28s ease both; }
+.pg { animation: up 0.30s ease both; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.mback { animation: fadeIn 0.20s ease both; }
+.mbox { animation: up 0.22s ease both; }
+.c-navbar__dropdown { animation: up 0.17s ease both; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.is-dirty { animation: pulse 2s infinite; }
+
+.c-button--primary:hover,
+.btn:hover { filter: brightness(1.07); }
+.c-button--primary:active,
+.btn:active,
+.c-card__shell:active { transform: scale(0.98) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .u0, .u1, .u2, .u3, .u4, .pg, .mback, .mbox,
+  .c-navbar__dropdown, .is-dirty {
+    animation: none !important;
+  }
+  .c-button--primary, .btn, .c-card__shell {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   ACES Soft-Neutral Theme (final cascade layer)
+   Reference: quiet grey canvas, pure-white cards, hairline #ededed borders,
+   near-black primary CTA, soft tinted status pills. No gradients, no blur.
+   All values flow from the tokens in base/variables.css.
+   ========================================================================== */
+html { min-height: 100%; background: var(--color-background); }
+body {
+  min-height: 100vh;
+  color: var(--color-text);
+  background: var(--color-background) !important;
+  -webkit-font-smoothing: antialiased;
+}
+.app, .app__content { background: transparent !important; }
+
+/* Page headings: strong ink; supporting copy: muted grey. */
+.page-header__title, .page-header h1, .dashboard-hero__title, .section__title { color: var(--color-text-strong); }
+.page-header__description, .dashboard-hero__description { color: var(--color-text-muted); }
+
+/* Cards, modals, wizard bodies: flat white surface + hairline border + whisper shadow. */
+.c-card, .c-card__shell, .mbox, .c-table-card, .c-card__shell.c-table-card, .c-card.c-table-card,
+.card, .form-card, .stat-card, .wizard__body, .modal-content, .c-modal__content, .modal__dialog {
+  background: var(--color-surface) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card) !important;
+}
+.card:hover, .c-card:hover, .form-card:hover, .stat-card:hover, .c-card__shell:hover {
+  border-color: var(--color-border-strong) !important;
+  box-shadow: var(--shadow-card-hover) !important;
+}
+.c-card__icon, .stat-card__icon {
+  color: var(--color-text-strong);
+  background: var(--color-surface-raised);
+  border-color: var(--color-border);
+}
+
+/* Tables: white body, soft grey header, hairline row separators. */
+.c-table, .table { background: var(--color-surface) !important; }
+.c-table thead th, .table thead th {
+  background: var(--color-surface) !important;
+  color: var(--color-text-muted);
+  box-shadow: none;
+  border-bottom: 1px solid var(--color-border);
+}
+.c-table tbody td, .table tbody td { border-bottom: 1px solid var(--color-border); color: var(--color-text); }
+.c-table tbody tr:hover, .table tbody tr:hover { background: transparent !important; }
+.c-table tbody tr:hover td, .table tbody tr:hover td { background-color: #fafafa; }
+
+/* Primary CTA: solid near-black, white label, no gradient. */
+.btn--primary, .c-button--primary, .btn-primary, button[type=submit], input[type=submit], button.btn-primary, a.btn--primary {
+  color: #fff !important;
+  background: var(--color-cta) !important;
+  border: 1px solid var(--color-cta) !important;
+  border-radius: 10px;
+  box-shadow: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.btn--primary:hover, .c-button--primary:hover, .btn-primary:hover, button[type=submit]:hover, input[type=submit]:hover, button.btn-primary:hover, a.btn--primary:hover {
+  color: #fff !important;
+  background: var(--color-cta-hover) !important;
+  border-color: var(--color-cta-hover) !important;
+  box-shadow: none; transform: none;
+}
+.btn--primary:active, .c-button--primary:active, .btn-primary:active, button[type=submit]:active, input[type=submit]:active, button.btn-primary:active, a.btn--primary:active {
+  box-shadow: none; transform: none;
+}
+.btn:hover, .c-button--primary:hover { filter: none; }
+
+/* Secondary controls (Filter / Sort / pagination in the reference): white, hairline, no shadow. */
+.btn:not(.btn--primary):not(.btn-primary):not(.c-button--primary), .c-button:not(.c-button--primary), .table-action, .pagination a, .pagination button, .action-pill {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.btn:not(.btn--primary):not(.btn-primary):not(.c-button--primary):hover, .c-button:not(.c-button--primary):hover, .table-action:hover, .pagination a:hover, .pagination button:hover, .action-pill:hover {
+  background: #fafafa;
+  border-color: var(--color-border-strong);
+  color: var(--color-text-strong);
+}
+
+/* Wizard steps: quiet pills; active step is white with an ink outline. */
+.wizard__steps, .wizard__navigation { background: transparent; }
+.wizard__step:not(.wizard__step--active):not(.wizard__step--locked):not(.is-disabled) {
+  background: var(--color-surface); border: 1px solid var(--color-border); box-shadow: none; border-radius: 999px;
+}
+.wizard__step:not([disabled]):not(.wizard__step--locked):not(.is-disabled):hover {
+  border-color: var(--color-border-strong) !important; box-shadow: none;
+}
+.wizard__step--active {
+  background: var(--color-surface-raised) !important;
+  border: 1px solid var(--color-cta) !important;
+  box-shadow: none !important;
+}
+
+/* Inputs: white, hairline-strong border, neutral focus ring (matches Search field in reference). */
+input, select, textarea, .form-control {
+  color: var(--color-text); background: var(--color-surface);
+  border-color: var(--color-border-strong); box-shadow: none;
+}
+input::placeholder, textarea::placeholder { color: var(--color-text-soft); }
+input:focus, select:focus, textarea:focus, .form-control:focus {
+  border-color: var(--color-text-muted);
+  box-shadow: 0 0 0 3px rgba(19, 20, 22, 0.08);
+}
+::selection { color: var(--color-text-strong); background: #e5e5e6; }
+
+/* Status pills */
+.badge, .c-badge { box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--primary, .c-button--primary, .btn-primary, button[type=submit], input[type=submit], button.btn-primary, a.btn--primary, .wizard__step { transition: none !important; }
+}

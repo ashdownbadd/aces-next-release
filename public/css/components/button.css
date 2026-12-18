@@ -1,0 +1,117 @@
+.btn {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: 34px;
+  padding: 0 13px;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    color 0.16s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    opacity 0.16s ease;
+}.btn:hover,
+.btn:active {
+
+  transform: none;
+}.btn:focus-visible {
+
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}.btn:disabled {
+
+  opacity: 0.45;
+  cursor: not-allowed;
+}.btn--primary {
+
+  background: var(--color-primary);
+  color: var(--color-surface);
+}.btn--primary:hover {
+
+  background: var(--color-primary-hover);
+}.btn--secondary {
+
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}.btn--secondary:hover,
+.btn--outline:hover {
+
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}.btn--success {
+
+  background: var(--color-success);
+  color: #fff;
+}.btn--danger {
+
+  background: var(--color-danger);
+  color: #fff;
+}.btn--outline {
+
+  background: transparent;
+  border-color: var(--color-border-strong);
+  color: var(--color-text-muted);
+}.btn--sm {
+
+  min-height: 32px;
+  padding-inline: 10px;
+  font-size: var(--font-size-xs);
+}.btn--block {
+
+  width: 100%;
+}
+
+
+/* ==========================================================================
+   Phase 3D — keyboard focus
+   ========================================================================== */
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+
+/* Targeted fix: primary sign-in/action button text stays pure white. */
+.btn--primary,
+.btn--primary:hover,
+.btn--primary:focus,
+.btn--primary:active,
+.c-button--primary,
+.c-button--primary:hover,
+.c-button--primary:focus,
+.c-button--primary:active,
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  color: #ffffff !important;
+}
+
+.btn--primary *,
+.c-button--primary *,
+.btn-primary * {
+  color: #ffffff !important;
+}
+
+.btn--primary svg,
+.c-button--primary svg,
+.btn-primary svg {
+  stroke: #ffffff !important;
+}

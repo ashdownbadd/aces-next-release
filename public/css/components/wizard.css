@@ -1,0 +1,480 @@
+/* ==========================================================================
+   Member Registration Wizard
+   ========================================================================== */
+
+.wizard-layout {
+  width: min(100%, 1080px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 12px;
+}
+
+.member-registration__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-soft);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.member-registration__breadcrumb a {
+  color: var(--color-text-muted);
+}
+
+.member-registration__breadcrumb a:hover {
+  color: var(--color-primary);
+}
+
+.member-registration__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.member-registration__eyebrow {
+  color: var(--color-primary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.member-registration__header h1 {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.member-registration__header p {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* ==========================================================================
+   Connected wizard card
+   ========================================================================== */
+
+.wizard {
+  /* Connector geometry tokens */
+  --wizard-surface: #ffffff;
+  --wizard-edge: #ededed;
+  --wizard-border: 1px;
+  --wizard-gap: 8px; /* floating gap between pills and the card */
+  --wizard-curve: 16px; /* radius of the outward sweep */
+  --wizard-curve-fill: calc(var(--wizard-curve) / 4);
+  --wizard-body-radius: 16px;
+  --wizard-tab-height: 42px;
+  --wizard-tab-pad-y: 8px;
+  --wizard-tab-extend: calc(var(--wizard-gap) + var(--wizard-border));
+
+  width: 100%;
+  margin: 4px 0 2px;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.wizard__steps {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end; /* shared baseline for every step */
+  gap: calc(
+    var(--wizard-curve) + 4px
+  ); /* wider than the wings so pills never touch them */
+  width: 100%;
+  min-width: 0;
+  /* Side padding keeps the outer wings above the card's straight top edge. */
+  padding: 5px calc(var(--wizard-body-radius) + var(--wizard-curve))
+    var(--wizard-tab-extend);
+  /* Pull the card up so the active tab can cover its 1px top border. */
+  margin-bottom: calc(-1 * var(--wizard-border));
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.wizard__steps::-webkit-scrollbar {
+  display: none;
+}
+
+.wizard__step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: var(--wizard-tab-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: var(--wizard-tab-pad-y) 14px;
+  box-sizing: border-box;
+  border: var(--wizard-border) solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-family);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    opacity 140ms ease;
+}
+
+.wizard__step:not(.wizard__step--active) {
+  border-radius: 9999px;
+}
+
+.wizard__step:hover {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.wizard__step:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.wizard__indicator {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  box-sizing: border-box;
+  color: currentColor;
+}
+
+.wizard__indicator svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wizard__step-content {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.wizard__label {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: 650;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Active tab: same surface as the card, square bottom corners, and its box
+   extends past the shared baseline to cover the gap and the card's top
+   border. Text stays on the baseline because padding grows by the same amount. */
+.wizard__step--active,
+.wizard__step--active:hover {
+  z-index: 3;
+  min-height: calc(var(--wizard-tab-height) + var(--wizard-tab-extend));
+  margin-bottom: calc(-1 * var(--wizard-tab-extend));
+  padding-bottom: calc(var(--wizard-tab-pad-y) + var(--wizard-tab-extend));
+  background: var(--wizard-surface);
+  border-color: transparent;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  color: var(--color-text);
+  cursor: default;
+}
+
+/* Wings: transparent boxes. The white comes only from the offset box-shadow,
+   visible solely in the corner outside each rounded edge. The tab side drops
+   straight down, then sweeps outward onto the card's top edge. */
+.wizard__step--active::before,
+.wizard__step--active::after {
+  content: "";
+  position: absolute;
+  bottom: 0; /* padding-box bottom = top edge of the card */
+  width: var(--wizard-curve);
+  height: var(--wizard-curve);
+  display: block;
+  background-color: transparent !important;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wizard__step--active::before {
+  left: calc(-1 * (var(--wizard-curve) + var(--wizard-border)));
+  border-bottom-right-radius: var(--wizard-curve);
+  box-shadow: var(--wizard-curve-fill) var(--wizard-curve-fill) 0
+    var(--wizard-curve-fill) var(--wizard-surface);
+}
+
+.wizard__step--active::after {
+  right: calc(-1 * (var(--wizard-curve) + var(--wizard-border)));
+  border-bottom-left-radius: var(--wizard-curve);
+  box-shadow: calc(-1 * var(--wizard-curve-fill)) var(--wizard-curve-fill) 0
+    var(--wizard-curve-fill) var(--wizard-surface);
+}
+
+.wizard__step--active .wizard__label {
+  font-weight: 750;
+}
+
+.wizard__step--active .wizard__indicator {
+  color: var(--color-primary);
+}
+
+.wizard__step--complete {
+  background: var(--color-primary-soft);
+  border-color: transparent;
+  color: var(--color-text);
+}
+
+.wizard__step--complete:hover {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+
+.wizard__step--complete .wizard__indicator {
+  color: var(--color-primary);
+}
+
+.wizard__step--next {
+  color: var(--color-text-muted);
+}
+
+.wizard__step--next .wizard__indicator {
+  color: var(--color-primary);
+}
+
+.wizard__step--locked {
+  cursor: not-allowed;
+  background: rgba(19, 20, 22, 0.04);
+  color: var(--color-text-soft);
+  opacity: 0.68;
+}
+
+.wizard__step--locked:hover {
+  background: rgba(19, 20, 22, 0.04);
+  border-color: transparent;
+  color: var(--color-text-soft);
+}
+
+.wizard__step--locked .wizard__indicator {
+  color: var(--color-text-soft);
+}
+
+.wizard__current,
+.wizard__locked {
+  display: none;
+}
+
+/* ==========================================================================
+   Wizard body
+   ========================================================================== */
+
+.wizard__body {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px 28px 0;
+  position: relative;
+  z-index: 1;
+  background: var(--wizard-surface);
+  border: var(--wizard-border) solid var(--wizard-edge);
+  border-radius: var(--wizard-body-radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  overflow: visible;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-section__header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 2px;
+}
+
+.form-section__title {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.form-section__description {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px -28px 0;
+  padding: 14px 28px;
+  background: var(--color-surface-raised);
+  border-top: 1px solid var(--color-border);
+}
+
+.form-actions .btn {
+  min-width: 104px;
+}
+
+/* Member number preview helper */
+.form-help {
+  display: block;
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .wizard__step {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .wizard-layout {
+    gap: 16px;
+  }
+
+  .wizard {
+    --wizard-tab-height: 40px;
+  }
+
+  .wizard__steps {
+    justify-content: flex-start;
+  }
+
+  .wizard__step {
+    padding-inline: 12px;
+  }
+
+  .wizard__label {
+    font-size: var(--font-size-xs);
+  }
+
+  .wizard__body {
+    padding: 20px 16px 0;
+    border-radius: 16px;
+  }
+
+  .form-actions {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+
+  .form-section {
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wizard__step {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   Wizard refinement: seamless slate-gray surfaces, no borders
+   ========================================================================== */
+
+.wizard__body {
+  background: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 1px 2px rgba(17, 17, 20, 0.04), 0 4px 14px rgba(17, 17, 20, 0.04) !important;
+}
+
+.wizard__step--active,
+.wizard__step--active:hover {
+  background: #ffffff !important;
+  border: none !important;
+  color: #0c0d0f !important;
+}
+
+.wizard__step--active::before {
+  box-shadow: 4px 4px 0 2px #ffffff !important;
+}
+
+.wizard__step--active::after {
+  box-shadow: -4px 4px 0 2px #ffffff !important;
+}
+
+.wizard__step:not(.wizard__step--active) {
+  background: #f1f1f2 !important;
+  color: #6d6d6d !important;
+}
+
+/* Lightweight motion system: wizard panel entrance */
+.wizard__body { animation: up 0.30s ease both; }
+
+
+/* Review tab uses the same visible hover affordance as other navigable steps. */
+.wizard__step--review {
+  cursor: pointer;
+}
+
+.wizard__step.wizard__step--review:hover {
+  border-color: var(--color-primary) !important;
+  border-width: var(--wizard-border) !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+/* All enabled wizard tabs share the same hover affordance, whether completed
+   or merely unlocked. Locked spans remain excluded from this interaction. */
+.wizard__steps a.wizard__step:not(.wizard__step--active):hover {
+  border-color: var(--color-primary) !important;
+  border-width: var(--wizard-border) !important;
+  color: var(--color-text) !important;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+/* Keep the active tab visually connected to the card rather than outlining it. */
+.wizard__steps a.wizard__step--active:hover {
+  border-color: transparent !important;
+  cursor: default;
+}

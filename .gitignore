@@ -1,0 +1,37 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Runtime logs and cache
+*.log
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/cache/*
+!/storage/cache/.gitkeep
+
+# Test caches and generated reports
+/.phpunit.cache/
+/.phpunit.cache/
+/coverage/
+
+# IDE settings
+/.vscode/
+/.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local backups and database dumps
+*.sql
+*.sql.gz
+*.bak
+*.backup
+*.old
+*.orig

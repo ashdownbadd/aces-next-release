@@ -1,0 +1,165 @@
+:root {
+  /* ACES soft-neutral theme — sampled from the design reference.
+     Canvas #f6f6f6 · Surface #ffffff · Hairline #ededed · Ink #2d2d2f · CTA #131416 */
+  --bg-main: #f6f6f6;
+  --bg-card: #ffffff;
+  --text-primary: #2d2d2f;
+  --text-secondary: #6d6d6d;
+
+  --blue-soft-50: #f6f6f7;
+  --blue-soft-100: #efeff0;
+  --blue-soft-200: #e5e5e6;
+  --border-light: #ededed;
+
+  /* Primary accent is the reference's near-black CTA */
+  --blue-accent-600: #131416;
+  --blue-accent-700: #2b2c30;
+  --blue-accent-ring: rgba(19, 20, 22, 0.10);
+
+  /* Existing component aliases — retained for compatibility */
+  --color-primary: var(--blue-accent-600);
+  --color-primary-hover: var(--blue-accent-700);
+  --color-primary-soft: var(--blue-accent-ring);
+  --color-primary-light: #f3f3f4;
+  --color-cta: #131416;
+  --color-cta-hover: #2b2c30;
+
+  --color-success: #2f9461;
+  --color-warning: #b9801f;
+  --color-danger: #c9625d;
+  --color-info: #3b86c6;
+
+  --color-background: var(--bg-main);
+  --color-surface: var(--bg-card);
+  --color-surface-raised: #f9f9f9;
+
+  --color-border: var(--border-light);
+  --color-rim: #f1f1f2;
+  --color-border-strong: #dedede;
+  --color-border-hover: #cfcfd1;
+
+  --color-text: var(--text-primary);
+  --color-text-muted: var(--text-secondary);
+  --color-text-soft: #9b9b9f;
+  --color-text-strong: #0c0d0f;
+
+  /* Status pill tokens (reference: Weak / Strong / Good) */
+  --badge-red-bg: #fdf3f2;    --badge-red-border: #f8e1df;    --badge-red-text: #c9625d;
+  --badge-green-bg: #f1faf4;  --badge-green-border: #dcf1e4;  --badge-green-text: #2f9461;
+  --badge-blue-bg: #f1f7fd;   --badge-blue-border: #dcebf9;   --badge-blue-text: #3b86c6;
+  --badge-amber-bg: #fdf7ec;  --badge-amber-border: #f5e8cb;  --badge-amber-text: #b9801f;
+  --badge-neutral-bg: #f4f4f5; --badge-neutral-border: #ebebeb; --badge-neutral-text: #6d6d6d;
+
+  --font-family: "Inter", sans-serif;
+  --font-family-heading: "Inter", sans-serif;
+  /* Standard ACES typography scale */
+  --font-size-xs: 0.75rem;   /* 12px */
+  --font-size-sm: 0.875rem;  /* 14px */
+  --font-size-md: 1rem;      /* 16px */
+  --font-size-lg: 1.125rem;  /* 18px */
+  --font-size-xl: 1.25rem;   /* 20px */
+  --font-size-2xl: 1.5rem;   /* 24px */
+  --font-size-3xl: 2rem;     /* 32px */
+  --font-size-display: 2.5rem; /* 40px */
+  --font-size-display-lg: 3rem; /* 48px */
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(17, 17, 20, 0.04);
+  --shadow-md: 0 8px 24px rgba(17, 17, 20, 0.06);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --header-height: 56px;
+  --content-max-width: 1280px;
+
+  --status-active: #10b981;
+  --status-deceased: #4b5563;
+  --status-delisted: #ef4444;
+  --status-hold: #3b86c6;
+  --status-overdue: #f59e0b;
+  --status-litigation: #8b5cf6;
+
+  --breakpoint-mobile: 640px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-wide: 1280px;
+  --color-surface-muted: var(--color-background);
+  --color-surface-secondary: var(--color-surface-raised);
+  --icon-gap-md: 8px;
+  --icon-size-sm: 16px;
+  --icon-size-md: 24px;
+  --icon-size-lg: 32px;
+  --icon-size-xl: 48px;
+  --radius-circle: 50%;
+  --radius-full: var(--radius-pill);
+  --shadow-none: none;
+  --shadow-card: 0 1px 2px rgba(17, 17, 20, 0.04), 0 4px 14px rgba(17, 17, 20, 0.04);
+  --shadow-card-hover: 0 2px 4px rgba(17, 17, 20, 0.05), 0 8px 20px rgba(17, 17, 20, 0.06);
+  --shadow-modal: 0 24px 60px rgba(17, 17, 20, 0.16);
+}
+
+[data-theme="dark"] {
+  --bg-main: #0f172a;
+  --bg-card: #111c30;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --blue-soft-50: #172b43;
+  --blue-soft-100: #1e3a5f;
+  --blue-soft-200: #315779;
+  --border-light: #334155;
+  --blue-accent-600: #3b82f6;
+  --blue-accent-700: #2563eb;
+  --blue-accent-ring: rgba(59, 130, 246, 0.24);
+  --color-background: var(--bg-main);
+  --color-surface: var(--bg-card);
+  --color-surface-raised: var(--blue-soft-50);
+  --color-border: var(--border-light);
+  --color-border-strong: #475569;
+  --color-border-hover: var(--blue-soft-200);
+  --color-rim: var(--blue-soft-100);
+  --color-text: var(--text-primary);
+  --color-text-muted: var(--text-secondary);
+  --color-text-soft: #94a3b8;
+  --color-primary: var(--blue-accent-600);
+  --color-primary-hover: var(--blue-accent-700);
+  --color-primary-soft: var(--blue-accent-ring);
+  --color-success: #4ade80;
+  --color-danger: #ff5e5e;
+
+/* Standard ACES responsive breakpoints */
+  --breakpoint-mobile: 640px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-wide: 1280px;
+
+  --color-surface-muted: var(--color-background);
+
+  --color-surface-secondary: var(--color-surface-raised);
+
+  --icon-gap-md: 8px;
+
+  --icon-size-sm: 16px;
+
+  --icon-size-md: 24px;
+
+  --icon-size-lg: 32px;
+
+  --icon-size-xl: 48px;
+
+  --radius-circle: 50%;
+
+  --radius-full: var(--radius-pill);
+}

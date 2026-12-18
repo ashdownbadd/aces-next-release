@@ -1,0 +1,94 @@
+*,
+*::before,
+*::after {
+
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}html,
+body {
+
+  min-height: 100%;
+}html {
+
+  scroll-behavior: smooth;
+}body {
+
+  min-height: 100vh;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}input,
+select,
+textarea,
+button {
+
+  font: inherit;
+  color: inherit;
+  outline: none;
+}button {
+
+  border: 0;
+  background: none;
+  cursor: pointer;
+}a {
+
+  color: inherit;
+  text-decoration: none;
+}ul,
+ol {
+
+  list-style: none;
+}table {
+
+  border-collapse: collapse;
+  border-spacing: 0;
+}input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+
+  -webkit-appearance: none;
+}input[type="number"] {
+
+  -moz-appearance: textfield;
+}:focus-visible {
+
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}::selection {
+
+  background: var(--color-primary-soft);
+}/* ==========================================================================
+   Global hidden scrollbar
+   Keep the document fully scrollable while preventing scrollbar-driven
+   horizontal layout shifts when wizard/page height changes.
+   ========================================================================== */
+
+html,
+body {
+
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* Legacy Edge / IE */
+}html {
+
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+
+  display: none;              /* Chrome / Safari / Chromium Edge */
+}
+
+
+/* Prevent page-level horizontal drift. Inner data regions manage their own
+ * horizontal scrolling where required. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}

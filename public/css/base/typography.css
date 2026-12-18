@@ -1,0 +1,43 @@
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+
+  color: var(--color-text);
+
+  background: var(--color-background);
+
+  line-height: 1.6;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+p {
+  color: var(--color-text-muted);
+}
+
+
+h4 {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+h5,
+h6 {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+}

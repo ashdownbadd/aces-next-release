@@ -1,0 +1,237 @@
+/*
+ * ACES Blue Elevation Theme
+ * Final cascade layer: adds depth and blue identity without changing layouts.
+ */
+:root {
+  --bg-main: #f2f6fc;
+  --bg-card: #ffffff;
+  --text-primary: #10213f;
+  --text-secondary: #536783;
+
+  --blue-soft-50: #f1f6ff;
+  --blue-soft-100: #e2ecff;
+  --blue-soft-200: #c5d8ff;
+  --border-light: #dce6f3;
+
+  --blue-accent-600: #315eea;
+  --blue-accent-700: #2349c8;
+  --blue-accent-ring: rgba(49, 94, 234, 0.2);
+
+  --color-primary: var(--blue-accent-600);
+  --color-primary-hover: var(--blue-accent-700);
+  --color-primary-soft: var(--blue-accent-ring);
+  --color-background: var(--bg-main);
+  --color-surface: var(--bg-card);
+  --color-surface-raised: var(--blue-soft-50);
+  --color-border: var(--border-light);
+  --color-border-strong: #b8c9e2;
+  --color-border-hover: #8eafff;
+  --color-rim: var(--blue-soft-100);
+  --color-text: var(--text-primary);
+  --color-text-muted: var(--text-secondary);
+  --color-text-soft: #7186a5;
+
+  --shadow-sm: 0 2px 6px rgba(24, 54, 105, 0.05);
+  --shadow-md: 0 12px 30px rgba(24, 54, 105, 0.10);
+  --shadow-card: 0 2px 5px rgba(24, 54, 105, 0.035), 0 8px 22px rgba(24, 54, 105, 0.045);
+  --shadow-card-hover: 0 5px 12px rgba(24, 54, 105, 0.06), 0 16px 32px rgba(24, 54, 105, 0.09);
+  --shadow-modal: 0 28px 80px rgba(13, 30, 62, 0.24);
+}
+
+/* A calm blue canvas makes white cards and controls read as intentional layers. */
+html,
+body {
+  background: #f2f6fc;
+  color: var(--color-text);
+}
+
+.app {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(191, 219, 254, 0.36), transparent 36rem),
+    linear-gradient(180deg, #f2f6fc 0%, #f7f9fd 54%, #eef4fc 100%);
+}
+
+.app__content {
+  background: transparent;
+}
+
+/* Rich navy navigation provides a strong brand anchor; active tab remains white
+   so the existing connected-tab silhouette continues to work. */
+.c-navbar {
+  background: linear-gradient(105deg, #102447 0%, #173565 55%, #1b3974 100%) !important;
+  border-bottom: 1px solid rgba(191, 219, 254, 0.16);
+  box-shadow: 0 6px 22px rgba(13, 35, 76, 0.12);
+}
+
+.c-navbar__brand,
+.c-navbar__brand span {
+  color: #f8fbff;
+}
+
+.c-navbar__link {
+  color: #d1def4;
+}
+
+.c-navbar__link:not(.is-active):hover,
+.c-navbar__link:not(.is-active):focus-visible {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(219, 234, 254, 0.22);
+}
+
+.c-navbar__link.is-active {
+  color: #18315b;
+  background: #ffffff !important;
+}
+
+.c-navbar__link.is-active svg {
+  color: var(--color-primary);
+}
+
+.c-navbar__user {
+  color: #e4edfb;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(219, 234, 254, 0.22);
+}
+
+.c-navbar__user:hover,
+.c-navbar__account[open] .c-navbar__user {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(219, 234, 254, 0.4);
+}
+
+/* White surfaces gain a subtle blue rim and soft depth across all modules. */
+.card,
+.c-card,
+.form-card,
+.stat-card,
+.c-card__shell,
+.modal-content,
+.mbox,
+.c-table-card,
+.c-card.c-table-card,
+.c-card__shell.c-table-card {
+  border-color: #dce6f3;
+  box-shadow: var(--shadow-card);
+}
+
+.card:hover,
+.c-card:hover,
+.form-card:hover,
+.stat-card:hover,
+.c-card__shell:hover {
+  border-color: #c7d8f5;
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Stronger section hierarchy without adding loud color blocks everywhere. */
+.page-header__title,
+.page-header h1,
+.dashboard-hero__title,
+.section__title {
+  color: #132b50;
+}
+
+.page-header__description,
+.dashboard-hero__description {
+  color: #5b6f8c;
+}
+
+.c-card__icon,
+.stat-card__icon {
+  color: #315eea;
+  background: linear-gradient(145deg, #edf4ff, #dfeaff);
+  border-color: #d3e2ff;
+}
+
+.btn--primary,
+.c-button--primary,
+.btn-primary {
+  background: linear-gradient(135deg, #3868f1 0%, #294fd4 100%);
+  border-color: #294fd4;
+  box-shadow: 0 3px 8px rgba(49, 94, 234, 0.18);
+}
+
+.btn--primary:hover,
+.c-button--primary:hover,
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2f5de5 0%, #2144bf 100%);
+  box-shadow: 0 5px 13px rgba(49, 94, 234, 0.24);
+}
+
+.btn--secondary,
+.btn--outline {
+  border-color: #cbd9ed;
+}
+
+.btn--secondary:hover,
+.btn--outline:hover {
+  background: #f0f5ff;
+  border-color: #9db9f3;
+  color: #244cc8;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  border-color: #cfdbec;
+  background-color: #ffffff;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: #7196f4;
+  box-shadow: 0 0 0 3px rgba(49, 94, 234, 0.12);
+}
+
+/* Unified table styling uses cool blue-gray separators and a restrained hover. */
+.c-table,
+.table {
+  background: #ffffff;
+  color: #10213f;
+}
+
+.c-table thead th,
+.table thead th {
+  background: #f4f7fc;
+  color: #536783;
+  border-bottom-color: #dce6f3;
+}
+
+.c-table tbody td,
+.table tbody td {
+  border-bottom-color: #edf2f9;
+  color: #233956;
+}
+
+.c-table tbody tr:hover td,
+.c-table tbody tr:focus-within td,
+.table tbody tr:hover td,
+.table tbody tr:focus-within td {
+  background-color: #f1f6ff;
+}
+
+/* Focus and selected states use one consistent royal-blue language. */
+a:focus-visible,
+[role="button"]:focus-visible,
+summary:focus-visible,
+.btn:focus-visible {
+  outline-color: #315eea;
+}
+
+::selection {
+  color: #10213f;
+  background: #cfe0ff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card,
+  .c-card,
+  .form-card,
+  .stat-card,
+  .c-card__shell {
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+}

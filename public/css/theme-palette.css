@@ -1,0 +1,90 @@
+/* ACES reference palette — shared visual contract */
+:root {
+  --color-background: var(--color-bg-page);
+  --color-surface: var(--color-bg-surface);
+  --color-surface-raised: var(--color-primary-light);
+  --color-border: var(--color-border-subtle);
+  --color-border-hover: #B7D0FF;
+  --color-border-strong: #C6D2E3;
+  --color-text: var(--color-text-main);
+  --color-text-soft: #8290A5;
+  --color-primary-soft: rgba(66, 133, 244, 0.22);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --shadow-card: 0 3px 10px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 6px 16px rgba(15, 23, 42, 0.09);
+}
+
+html body {
+  background-color: var(--color-bg-page);
+  color: var(--color-text-main);
+}
+
+/* Crisp white card and table shells across all views. */
+.c-card,
+.c-card__shell,
+.c-table-card,
+.card,
+.modal__dialog,
+.modal-content,
+.wizard__body {
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-border-subtle);
+}
+
+/* Main submission actions use the reference's deep-navy treatment. */
+.btn--primary,
+.c-button--primary,
+.btn-primary,
+button[type="submit"],
+input[type="submit"] {
+  background-color: var(--color-cta);
+  border-color: var(--color-cta);
+  color: #FFFFFF;
+}
+
+.btn--primary:hover,
+.c-button--primary:hover,
+.btn-primary:hover,
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+  background-color: var(--color-cta-hover);
+  border-color: var(--color-cta-hover);
+  color: #FFFFFF;
+}
+
+.btn--primary:focus-visible,
+.c-button--primary:focus-visible,
+.btn-primary:focus-visible,
+button[type="submit"]:focus-visible,
+input[type="submit"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.18);
+}
+
+/* Keep active/reached wizard accents blue, with a distinct active surface. */
+.wizard__step--active,
+.wizard__step--active .wizard__indicator {
+  border-color: var(--color-primary);
+}
+.wizard__step--active .wizard__indicator,
+.wizard__step--complete .wizard__indicator {
+  color: var(--color-primary);
+}
+.wizard__step:not(.wizard__step--locked):not(.wizard__step--active):hover {
+  border-color: var(--color-primary);
+}
+
+/* Use a consistent light-blue selected/interactive tint. */
+.nav-link.active,
+.nav-link[aria-current="page"],
+.table tbody tr:hover,
+.badge--info {
+  background-color: var(--color-primary-light);
+}
+
+:where(input, select, textarea):focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.16);
+}

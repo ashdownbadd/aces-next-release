@@ -1,0 +1,170 @@
+/* ========================================================================== 
+   ACES list-page UX contract
+   Shared visual behavior for Members, Ledger, and Activity Logs.
+   Presentation-only: does not alter filtering, permissions, or data behavior.
+   ========================================================================== */
+
+:where(.members, .ledger-page, .activity-logs) {
+  --list-control-height: 40px;
+  --list-surface-radius: 16px;
+  min-width: 0;
+}
+
+/* Consistent field geometry and visible keyboard focus. */
+:where(.members__filters, .ledger-page__filters, .activity-logs__filters) {
+  min-width: 0;
+  align-items: end;
+  border: 1px solid var(--color-border);
+  border-radius: var(--list-surface-radius);
+  background: var(--color-surface);
+  box-shadow: 0 2px 8px rgba(17, 17, 20, 0.04);
+}
+
+:where(.members__filters, .ledger-page__filters, .activity-logs__filters) :is(input, select, textarea) {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--list-control-height);
+  border-radius: 9px;
+  font: inherit;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+:where(.members__filters, .ledger-page__filters, .activity-logs__filters) :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+:where(.members__filters, .ledger-page__filters, .activity-logs__filters) label {
+  line-height: 1.4;
+}
+
+:where(.members__filters, .ledger-page__filters, .activity-logs__filters) .btn {
+  min-height: var(--list-control-height);
+}
+
+:where(.members__filters, .ledger-page__filters, .activity-logs__filters) .btn:focus-visible,
+:where(.members__pagination, .activity-logs__pagination-links, .ledger-page__pagination) a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Empty states use the same calm, centered surface and readable measure. */
+:where(.members__empty, .ledger-page__empty, .activity-logs__empty, .loan-list__empty, .state-empty) {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 3vw, 2rem);
+  border-radius: 14px;
+  text-align: center;
+}
+
+:where(.members__empty, .ledger-page__empty, .activity-logs__empty, .loan-list__empty, .state-empty) :is(h2, h3) {
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.35;
+}
+
+:where(.members__empty, .ledger-page__empty, .activity-logs__empty, .loan-list__empty, .state-empty) p {
+  max-width: 44rem;
+  margin: 0.5rem auto 0;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* Keep result summaries and pagination aligned and easy to scan. */
+:where(.members__footer, .activity-logs__pagination, .ledger-page__pagination) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+:where(.members__result-count, .members__total, .activity-logs__pagination, .ledger-page__pagination) {
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.members__pagination, .activity-logs__pagination-links) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+:where(.members__pagination-button, .activity-logs__pagination-links .btn, .ledger-page__pagination .btn) {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  border-radius: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.members__pagination-button.is-disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Stable row hover/focus without hiding important row actions on touch devices. */
+:where(.members, .ledger-page, .activity-logs) .c-table tbody tr:focus-within td {
+  background-color: #fafafa;
+}
+
+:where(.members, .ledger-page, .activity-logs) .c-table :is(a, button):focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .activity-logs__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activity-logs__filters > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .activity-logs__filter-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  :where(.members__filters, .ledger-page__filters, .activity-logs__filters) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .activity-logs__filters > div:first-child,
+  .activity-logs__filter-actions {
+    grid-column: auto;
+  }
+
+  :where(.members__filters, .ledger-page__filters, .activity-logs__filters) .btn {
+    flex: 1 1 auto;
+  }
+
+  :where(.members__footer, .activity-logs__pagination, .ledger-page__pagination) {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  :where(.members__pagination, .activity-logs__pagination-links) {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.members__filters, .ledger-page__filters, .activity-logs__filters) :is(input, select, textarea) {
+    transition: none;
+  }
+}

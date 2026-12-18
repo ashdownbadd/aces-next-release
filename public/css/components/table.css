@@ -1,0 +1,252 @@
+/* Data table foundation */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+}
+
+.table th,
+.table td {
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--color-surface);
+  color: var(--color-text-soft);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* Keep the primary identity column visible during horizontal scrolling. */
+.table th:first-child,
+.table td:first-child {
+  position: sticky;
+  left: 0;
+}
+
+.table th:first-child {
+  z-index: 6;
+}
+
+.table td:first-child {
+  z-index: 2;
+  background: var(--color-surface);
+}
+
+.table tbody tr {
+  transition: background-color 0.12s ease;
+}
+
+.table tbody tr:hover,
+.table tbody tr:focus-within {
+  background: #fafafa;
+}
+
+.table tbody tr:hover td:first-child,
+.table tbody tr:focus-within td:first-child {
+  background: var(--color-surface);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table__numeric,
+.ledger-detail__amount {
+  text-align: right !important;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.table__truncate {
+  max-width: 32rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table__row-action {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.table__row-action > a,
+.table__row-action > button,
+.table__row-action > form {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s ease, visibility 0.12s ease;
+}
+
+.table tbody tr:hover .table__row-action > a,
+.table tbody tr:hover .table__row-action > button,
+.table tbody tr:hover .table__row-action > form,
+.table tbody tr:focus-within .table__row-action > a,
+.table tbody tr:focus-within .table__row-action > button,
+.table tbody tr:focus-within .table__row-action > form {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .table__row-action > a,
+  .table__row-action > button,
+  .table__row-action > form {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .table th,
+  .table td {
+    padding-inline: 12px;
+  }
+}
+
+
+/* ==========================================================================
+   ACES unified table design system
+   `.c-table` is the canonical class; `.table` remains a compatibility alias.
+   ========================================================================== */
+
+.c-table,
+.table {
+  width: 100%;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+
+.c-table thead th,
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.c-table tbody td,
+.table tbody td {
+  padding: 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.c-table tbody tr,
+.table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.c-table tbody tr:hover td,
+.c-table tbody tr:focus-within td,
+.table tbody tr:hover td,
+.table tbody tr:focus-within td {
+  background-color: #fafafa;
+}
+
+.c-table tbody tr:last-child td,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Prevent legacy sticky-first-column backgrounds from overriding row hover. */
+.c-table th:first-child,
+.c-table td:first-child,
+.table th:first-child,
+.table td:first-child {
+  position: static;
+  left: auto;
+}
+.c-table th:first-child,
+.table th:first-child {
+  z-index: 4;
+}
+.c-table td:first-child,
+.table td:first-child {
+  z-index: auto;
+}
+
+.c-table .table__row-action > a,
+.c-table .table__row-action > button,
+.c-table .table__row-action > form,
+.table .table__row-action > a,
+.table .table__row-action > button,
+.table .table__row-action > form {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  border-radius: 9999px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Consistent white table-card surface; wrappers keep their existing layout. */
+.c-table-card,
+.c-card__shell.c-table-card,
+.c-card.c-table-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg) !important;
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.c-table-card > .c-table,
+.c-table-card > .table,
+.c-table-card .c-table-scroll > .c-table,
+.c-table-card .ledger-page__table-scroll > .c-table {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .c-table thead th,
+  .table thead th {
+    padding: 0.75rem;
+  }
+  .c-table tbody td,
+  .table tbody td {
+    padding: 0.875rem 0.75rem;
+  }
+}

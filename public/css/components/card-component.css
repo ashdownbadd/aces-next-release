@@ -1,0 +1,213 @@
+/*
+ * ==========================================================================
+ * ACES Standard Card Shell
+ * ==========================================================================
+ */
+
+.c-card {
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 148px;
+
+  padding: 16px;
+
+  box-sizing: border-box;
+
+  overflow: visible;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  background: var(--color-surface);
+
+  color: var(--color-text);
+  text-decoration: none;
+}.c-card[hidden] {
+
+  display: none !important;
+}.c-card__top {
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  min-height: 36px;
+}.c-card__icon {
+
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-circle);
+
+  background: var(--color-surface);
+  color: var(--color-primary);
+}.c-card__action-wrap {
+
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  z-index: 4;
+
+  width: 58px;
+  height: 58px;
+
+  display: grid;
+  place-items: center;
+
+  /*
+   * Borderless top-right cutout. The large bottom-left radius creates the
+   * smooth, continuous curve into the floating circular action.
+   */
+  border: 0;
+  border-radius: 0 0 0 30px;
+  background: var(--color-background);
+
+  box-sizing: border-box;
+}.c-card__action {
+
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-circle);
+
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+
+  font-size: var(--font-size-md);
+  line-height: 1;
+
+  /* The floating action is intentionally static and shadowless. */
+  box-shadow: none;
+  transition: none;
+}.c-card__action:hover,
+.c-card__action:focus,
+.c-card__action:active,
+.c-card:hover .c-card__action {
+
+  box-shadow: none;
+  transform: none;
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}.c-card__content {
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+  margin-top: 10px;
+}.c-card__title {
+
+  margin: 0;
+
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  line-height: 1.3;
+}.c-card__value {
+
+  display: block;
+
+  margin-top: 4px;
+
+  color: var(--color-text);
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}.c-card__subtitle {
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.35;
+}.c-card__description {
+
+  margin: 6px 0 0;
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+}.c-card__meta {
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  margin-top: 8px;
+}.c-card__meta > * {
+
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 22px;
+  padding: 0 8px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+
+  font-size: var(--font-size-xs);
+  line-height: 1;
+}.c-card__status {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+
+  border-top: 1px solid var(--color-border);
+
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}.c-card__status-value {
+
+  color: var(--color-text);
+  font-weight: 650;
+}
+
+@media (max-width: 640px) {.c-card {
+
+    min-height: 144px;
+    padding: 16px;
+  }.c-card__action-wrap {
+
+    top: -1px;
+    right: -1px;
+    width: 52px;
+    height: 52px;
+    border-bottom-left-radius: 27px;
+  }.c-card__action {
+
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ==========================================================================
+   Dashboard card shell — exact relative SVG clip path
+   ========================================================================== */
+
+.c-card--notched {
+  clip-path: url("#clip");
+}
