@@ -35,10 +35,19 @@
 
     try {
       const url = new URL(href, window.location.origin);
+      const basePath = document.body?.dataset.basePath || "";
+
+      const pathname =
+        basePath && (
+          url.pathname === basePath
+          || url.pathname.startsWith(`${basePath}/`)
+        )
+          ? (url.pathname.slice(basePath.length) || "/")
+          : url.pathname;
 
       return (
         url.origin === window.location.origin
-        && url.pathname === "/members/create"
+        && pathname === "/members/create"
         && url.searchParams.has("step")
       );
     } catch (_) {

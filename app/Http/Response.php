@@ -16,6 +16,30 @@ final class Response
         string $location,
         int $status = 302,
     ): self {
+        $scriptName = str_replace(
+            '\\',
+            '/',
+            (string) ($_SERVER['SCRIPT_NAME'] ?? ''),
+        );
+
+        $basePath = rtrim(dirname($scriptName), '/');
+
+        if ($basePath === '.' || $basePath === '/') {
+            $basePath = '';
+        }
+
+        if (
+            $basePath !== ''
+            && str_starts_with($location, '/')
+            && ! str_starts_with($location, '//')
+            && $location !== $basePath
+            && ! str_starts_with($location, $basePath . '/')
+            && ! str_starts_with($location, $basePath . '?')
+            && ! str_starts_with($location, $basePath . '#')
+        ) {
+            $location = $basePath . $location;
+        }
+
         return new self(
             status: $status,
             headers: [

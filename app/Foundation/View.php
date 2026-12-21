@@ -20,6 +20,62 @@ final class View
         private readonly AuthService $auth,
     ) {}
 
+    /**
+     * Return the application installation prefix.
+     */
+    public function basePath(): string
+    {
+        $scriptName = str_replace(
+            '\\',
+            '/',
+            (string) ($_SERVER['SCRIPT_NAME'] ?? ''),
+        );
+
+        $basePath = rtrim(dirname($scriptName), '/');
+
+        if ($basePath === '.' || $basePath === '/') {
+            return '';
+        }
+
+        return $basePath;
+    }
+
+    /**
+     * Generate an internal application URL.
+     */
+    public function url(string $path): string
+    {
+        if (
+            $path === ''
+            || ! str_starts_with($path, '/')
+            || str_starts_with($path, '//')
+        ) {
+            return $path;
+        }
+
+        $basePath = $this->basePath();
+
+        if (
+            $basePath === ''
+            || $path === $basePath
+            || str_starts_with($path, $basePath . '/')
+            || str_starts_with($path, $basePath . '?')
+            || str_starts_with($path, $basePath . '#')
+        ) {
+            return $path;
+        }
+
+        return $basePath . $path;
+    }
+
+    /**
+     * Generate an asset URL respecting subdirectory deployments.
+     */
+    public function asset(string $path): string
+    {
+        return $this->url('/' . ltrim($path, '/'));
+    }
+
     public function csrfField(): string
     {
         return sprintf(
@@ -41,10 +97,10 @@ final class View
         $content = $this->renderFile($view, $data);
 
         if ($layout === null) {
-            return $content;
+            return $this->prefixInternalUrls($content);
         }
 
-        return $this->renderFile(
+        $html = $this->renderFile(
             $layout,
             array_merge(
                 $data,
@@ -53,6 +109,8 @@ final class View
                 ]
             )
         );
+
+        return $this->prefixInternalUrls($html);
     }
 
     /**
@@ -64,6 +122,53 @@ final class View
             $view,
             $this->sharedData,
         );
+    }
+
+    /**
+     * Prefix root-relative internal URLs in rendered HTML.
+     */
+    private function prefixInternalUrls(string $html): string
+    {
+        $basePath = $this->basePath();
+
+        if ($basePath === '') {
+            return $html;
+        }
+
+        return preg_replace_callback(
+            '~<[a-z][a-z0-9:-]*\b[^<>]*>~i',
+            function (array $tagMatch) use ($basePath): string {
+                $tag = $tagMatch[0];
+
+                $rewritten = preg_replace_callback(
+                    '~(\s)(href|src|action)(\s*=\s*)(["\x27])(/(?!/)[^"\x27]*)\4~i',
+                    function (array $attributeMatch) use ($basePath): string {
+                        $url = $attributeMatch[5];
+
+                        if (
+                            $url === $basePath
+                            || str_starts_with($url, $basePath . '/')
+                            || str_starts_with($url, $basePath . '?')
+                            || str_starts_with($url, $basePath . '#')
+                        ) {
+                            return $attributeMatch[0];
+                        }
+
+                        return $attributeMatch[1]
+                            . $attributeMatch[2]
+                            . $attributeMatch[3]
+                            . $attributeMatch[4]
+                            . $basePath
+                            . $url
+                            . $attributeMatch[4];
+                    },
+                    $tag
+                );
+
+                return $rewritten ?? $tag;
+            },
+            $html
+        ) ?? $html;
     }
 
     /**

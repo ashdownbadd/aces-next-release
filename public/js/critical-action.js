@@ -170,7 +170,20 @@
 
   const getActionPath = (form) => {
     const action = form.getAttribute("action") || window.location.href;
-    return new URL(action, window.location.origin).pathname;
+    const pathname = new URL(action, window.location.origin).pathname;
+    const basePath = document.body?.dataset.basePath || "";
+
+    if (!basePath) {
+      return pathname;
+    }
+
+    if (pathname === basePath) {
+      return "/";
+    }
+
+    return pathname.startsWith(`${basePath}/`)
+      ? pathname.slice(basePath.length)
+      : pathname;
   };
 
   const isExcluded = (form) => {
